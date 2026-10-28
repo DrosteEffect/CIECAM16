@@ -195,8 +195,11 @@ fpU  = 400 .* 27.13 .* 0.42 .* (prm.F_L./100).^0.42 .* prm.q_U.^-0.58 ./ (27.13+
 if prm.isns
 	R = RGB_a;
 else % CIE
-	R = max(0, RGB_a - 0.1);
+	R = RGB_a - 0.1;
 end
+%
+S = sign(R);
+R = abs(R);
 %
 idxU = R>f_U;
 idxB = R>f_L & ~idxU;
@@ -204,6 +207,8 @@ idxB = R>f_L & ~idxU;
 RGB_c       = prm.q_L .* R ./ f_L;
 RGB_c(idxU) = prm.q_U + (R(idxU)-f_U) ./ fpU;
 RGB_c(idxB) = (100./prm.F_L) .* (27.13.*R(idxB)./(400-R(idxB))).^(1./0.42);
+%
+RGB_c = RGB_c .* S;
 %
 %%% Step 6: NA %%%
 %

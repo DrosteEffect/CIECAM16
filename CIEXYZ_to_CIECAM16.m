@@ -112,7 +112,7 @@ f_U  = 400 .* (tmpU ./ (tmpU + 27.13));
 fpU  = 400 .* 27.13 .* 0.42 .* (prm.F_L./100).^0.42 .* ...
 	(prm.q_U.^-0.58) ./ (27.13 + tmpU).^2;
 %
-% Piecewise Gill extended resposnse:
+% Piecewise Gill extended response:
 f_e  = f_q;
 idxL = q<=prm.q_L;
 idxU = q>=prm.q_U;
