@@ -5,11 +5,12 @@ function test_CIECAM16()
 %
 % * MATLAB R2009b or later.
 % * CIECAM16_parameters.m, CIECAM16_to_CIEXYZ.m,
-%   CIEXYZ_to_CIECAM16.m, and privateChk.m
+%   CIEXYZ_to_CIECAM16.m, and privateUcsChk.m
 %   all from <https://github.com/DrosteEffect/CIECAM16>
 %
-% See also PRIVATECHK CIECAM16_TO_CIEXYZ CIEXYZ_TO_CIECAM16
+% See also PRIVATEUCSCHK CIECAM16_TO_CIEXYZ CIEXYZ_TO_CIECAM16
 fprintf('Running @%s...\n',mfilename())
+chk = @privateUcsChk;
 %
 % <https://colour.readthedocs.io/en/latest/generated/colour.XYZ_to_CIECAM16.html>
 XYZ = [19.01,20.00,21.78]/100;
@@ -18,27 +19,27 @@ wp  = [95.05, 100, 108.88]/100;
 prm = CIECAM16_parameters(wp,Y_b,L_A,'average');
 J=41.7312079; C=0.1033557; h=217.0679597; s=2.3450150; Q=195.3717089; M=0.1074367; H=275.5949861;
 %
-privateChk(mkStruct(J,Q,C,M,s,H,h), @CIEXYZ_to_CIECAM16, XYZ, prm)
+chk(mkStruct(J,Q,C,M,s,H,h), @CIEXYZ_to_CIECAM16, XYZ, prm)
 %
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,C,h), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,C,h), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,M,h), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,M,h), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,s,h), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,s,h), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,C,H), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,C,H), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,M,H), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,M,H), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,s,H), prm)
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,s,H), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,C,h), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,C,h), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,M,h), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,M,h), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,s,h), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,s,h), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,C,H), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,C,H), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,M,H), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,M,H), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,s,H), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(Q,s,H), prm)
 %
 % <https://colour.readthedocs.io/en/latest/generated/colour.CIECAM16_to_XYZ.html>
 J=41.731207905126638; C=0.103355738709070; h=217.067959767393010;
 %
-privateChk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,C,h), prm)
+chk(XYZ, @CIECAM16_to_CIEXYZ, mkStruct(J,C,h), prm)
 %
-%privateChk(mkStruct(J,C,h), @CIEXYZ_to_CIECAM16, XYZ, prm)
+%chk(mkStruct(J,C,h), @CIEXYZ_to_CIECAM16, XYZ, prm)
 %
 end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%test_CIECAM16
